@@ -4,7 +4,7 @@
 
 <header
   id="navbar"
-  class="fixed top-0 left-0 w-full z-50 bg-white/10 backdrop-blur-md transition-all duration-300 border-b border-white/20"
+  class="fixed top-0 left-0 w-full z-50 bg-white/30 backdrop-blur-md transition-all duration-300 border-b border-white/20"
 >
   <nav
     class="flex items-center justify-between h-[80px] px-6 lg:px-20 max-w-[1440px] mx-auto"
@@ -144,7 +144,7 @@
   {/* Mobile Menu */}
   <div
     id="mobile-menu"
-    class="hidden lg:hidden bg-white border-t border-gray-100 px-6 pb-6"
+    class="hidden lg:hidden bg-white/70 border-t border-gray-100 px-6 pb-6"
   >
     <ul class="flex flex-col gap-4 pt-4 font-heading text-[15px] font-medium">
       <li>
@@ -224,8 +224,8 @@
     const scrolled = window.scrollY > heroBottom;
 
     if (scrolled) {
-      navbar?.classList.remove("bg-white/10");
-      navbar?.classList.add("bg-white/85", "shadow-md");
+      navbar?.classList.remove("bg-white/30");
+      navbar?.classList.add("bg-white/70", "shadow-md");
       const logo = document.getElementById("navbar-logo") as HTMLImageElement;
       if (logo) logo.src = "/images/logo-navbar-dark.webp";
       navLinks.forEach((link) => {
@@ -235,8 +235,8 @@
       menuBtn?.classList.remove("text-white");
       menuBtn?.classList.add("text-[#4B5563]");
     } else {
-      navbar?.classList.remove("bg-white/85", "shadow-md");
-      navbar?.classList.add("bg-white/10");
+      navbar?.classList.remove("bg-white/70", "shadow-md");
+      navbar?.classList.add("bg-white/30");
       const logo = document.getElementById("navbar-logo") as HTMLImageElement;
       if (logo) logo.src = "/images/logo-navbar-white.webp";
       navLinks.forEach((link) => {
