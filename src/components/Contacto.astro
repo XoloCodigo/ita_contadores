@@ -56,7 +56,7 @@
             </div>
             <div>
               <p class="text-gris-light text-[13px] font-body">Correo electr&oacute;nico</p>
-              <p class="text-azul text-[15px] font-heading font-semibold">contacto@itacontadores.com</p>
+              <p class="text-azul text-[15px] font-heading font-semibold">mtrujillo@itacontadores.com</p>
             </div>
           </div>
 
@@ -70,7 +70,7 @@
             </div>
             <div>
               <p class="text-gris-light text-[13px] font-body">Ubicaci&oacute;n</p>
-              <p class="text-azul text-[15px] font-heading font-semibold">Ciudad de M&eacute;xico, M&eacute;xico</p>
+              <p class="text-azul text-[15px] font-heading font-semibold">Hornillos #5, Col. Santa Cecilia, Tlalnepantla 54130</p>
             </div>
           </div>
         </div>
@@ -121,7 +121,12 @@
 
       {/* Right: Form */}
       <div class="flex-1">
-        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="bg-white border border-border rounded-2xl p-6 md:p-8">
+        <form id="contact-form" action="https://formsubmit.co/mtrujillo@itacontadores.com" method="POST" class="bg-white border border-border rounded-2xl p-6 md:p-8">
+          <!-- FormSubmit config -->
+          <input type="hidden" name="_subject" value="Nuevo mensaje desde itacontadores.com">
+          <input type="hidden" name="_captcha" value="true">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://itacontadores.com/#contacto">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
             {/* Nombre */}
             <div class="flex flex-col gap-1.5">
@@ -225,14 +230,16 @@
     errorMsg.classList.add("hidden");
 
     try {
+      const formData = new FormData(form);
       const res = await fetch(form.action, {
         method: "POST",
-        body: new FormData(form),
+        body: formData,
         headers: { Accept: "application/json" },
       });
-      if (res.ok) {
+      if (res.ok || res.status === 200) {
         form.reset();
         successMsg.classList.remove("hidden");
+        successMsg.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
         errorMsg.classList.remove("hidden");
       }
